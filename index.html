@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bar Nicolaus</title>
+  <meta name="description" content="Bar Nicolaus em Botafogo, Rio de Janeiro: chopp, churrasco e petiscos com alma austríaca. O Nicolaus traz o chopp, o Krampus castiga quem não bebe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120c0a;
+      --bg-2: #1c1310;
+      --panel: #241814;
+      --ink: #f3e9dc;
+      --muted: #bfae9c;
+      --ember: #e0582a;
+      --red: #a3201d;
+      --gold: #d9a441;
+      --line: rgba(217, 164, 65, .25);
+      --radius: 14px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: "Grenze Gotisch", serif; font-weight: 700; line-height: 1.05; margin: 0 0 .4em; }
+    h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--gold); }
+    h3 { font-size: 1.7rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; color: var(--ember); font-weight: 700; }
+
+    /* Navegação */
+    header.nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      background: rgba(18,12,10,.82);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: "Grenze Gotisch", serif; font-size: 2rem; font-weight: 900; color: var(--ink); text-decoration: none; }
+    .logo span { color: var(--ember); }
+    .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+    .nav ul a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .nav ul a:hover { color: var(--gold); }
+    @media (max-width: 720px) { .nav ul { display: none; } }
+
+    /* Hero */
+    .hero { padding: 0 0 80px; }
+    .hero-media { position: relative; }
+    .hero-media img { width: 100%; height: min(82vh, 56.25vw); min-height: 340px; object-fit: cover; object-position: 40% 35%; }
+    .hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg) 0%, rgba(18,12,10,0) 38%), linear-gradient(to bottom, rgba(18,12,10,.7) 0%, rgba(18,12,10,0) 22%);
+    }
+    .hero-text { position: relative; z-index: 1; margin-top: -90px; }
+    .hero h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); font-weight: 900; text-shadow: 0 4px 30px rgba(0,0,0,.7); max-width: 18ch; }
+    .hero h1 em { font-style: normal; color: var(--ember); }
+    .hero p.lead { font-size: clamp(1.15rem, 2.4vw, 1.5rem); max-width: 640px; color: var(--ink); text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .btn {
+      display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 700;
+      text-decoration: none; border: 2px solid var(--gold); color: var(--ink);
+    }
+    .btn.primary { background: var(--red); border-color: var(--red); }
+    .btn:hover { filter: brightness(1.15); }
+
+    section { padding: 96px 0; }
+
+    /* Lenda */
+    .legend { background: var(--bg-2); border-block: 1px solid var(--line); }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .card.nico h3 { color: var(--gold); }
+    .card.kram h3 { color: var(--ember); }
+    .card .icon { width: 56px; height: 56px; margin-bottom: 12px; }
+    .quote {
+      margin: 48px auto 0; max-width: 760px; text-align: center;
+      font-family: "Grenze Gotisch", serif; font-size: clamp(1.6rem, 3.4vw, 2.4rem); color: var(--ink);
+    }
+    .quote small { display: block; font-family: "Source Sans 3", sans-serif; font-size: 1rem; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+    /* Prato Krampus */
+    .dish { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+    .dish img { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(224, 88, 42, .18); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+    .dish ul { padding-left: 1.1em; color: var(--muted); }
+    .dish ul li::marker { color: var(--ember); }
+    .tag { display: inline-block; background: var(--red); color: var(--ink); padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; margin-bottom: 14px; }
+    @media (max-width: 860px) { .dish { grid-template-columns: 1fr; } }
+
+    /* Cardápio */
+    .menu-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
+    .menu-head img { border-radius: var(--radius); border: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+    .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .menu .card ul { list-style: none; margin: 0; padding: 0; }
+    .menu .card li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .menu .card li:last-child { border-bottom: 0; }
+    .menu .card li b { display: block; }
+    .menu .card li span { color: var(--muted); font-size: .95rem; }
+    @media (max-width: 860px) { .menu, .menu-head { grid-template-columns: 1fr; } }
+
+    /* Visita */
+    .visit { background: var(--bg-2); border-top: 1px solid var(--line); }
+    .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .info .card p { margin: 0; color: var(--muted); }
+    .info .card h3 { color: var(--gold); font-size: 1.5rem; }
+    @media (max-width: 860px) { .info { grid-template-columns: 1fr; } }
+
+    footer { padding: 40px 0; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
+    footer .demo { margin-top: 8px; font-size: .8rem; opacity: .8; }
+
+    @media (max-width: 600px) {
+      section { padding: 72px 0; }
+      .wrap { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#topo">Nicol<span>a</span>us</a>
+      <ul>
+        <li><a href="#lenda">A lenda</a></li>
+        <li><a href="#krampus">O Krampus</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#visita">Visite</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="images/hero.jpg" alt="São Nicolau de manto vermelho oferece um chopp gelado; ao lado dele, o Krampus com máscara de madeira, chifres e correntes, num bar com o Pão de Açúcar ao fundo">
+      </div>
+      <div class="wrap hero-text">
+        <div class="eyebrow">Botafogo · Rio de Janeiro · Servus!</div>
+        <h1>O Nicolaus traz o chopp.<br><em>O Krampus</em> castiga quem não bebe.</h1>
+        <p class="lead">Chopp gelado, churrasco na brasa e petiscos de boteco, com alma austríaca e um demônio dos Alpes vigiando o seu copo.</p>
+        <div class="btns">
+          <a class="btn primary" href="#krampus">Conheça o prato Krampus</a>
+          <a class="btn" href="#visita">Onde estamos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LENDA -->
+    <section class="legend" id="lenda">
+      <div class="wrap">
+        <div class="eyebrow">Uma tradição dos Alpes</div>
+        <h2>Nicolaus &amp; Krampus</h2>
+        <p>Na Áustria, na noite de 5 de dezembro, o São Nicolau visita as casas e traz presentes para quem se comportou bem. Mas ele nunca anda sozinho: ao lado dele vem o <strong>Krampus</strong>, uma criatura peluda, com chifres, correntes e um feixe de varas, que dá um susto em quem se comportou mal. Até hoje, os desfiles de Krampus (<em>Krampuslauf</em>) enchem as ruas das cidades alpinas de máscaras de madeira entalhadas à mão.</p>
+        <p>No Nicolaus a regra é simples:</p>
+
+        <div class="duo">
+          <div class="card nico">
+            <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M18 14h28l-3 40a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4z" fill="#d9a441"/>
+              <path d="M16 10c2-5 8-6 11-3 3-4 9-4 12 0 4-3 10-1 10 4 0 3-2 5-5 5H21c-3 0-6-3-5-6z" fill="#f3e9dc"/>
+              <path d="M46 22h5a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-6" fill="none" stroke="#d9a441" stroke-width="4"/>
+            </svg>
+            <h3>O Nicolaus traz</h3>
+            <p>Chopp sempre gelado, colarinho perfeito e a mesa cheia. Quem se comporta bem, ou seja, quem bebe, ganha o melhor da casa.</p>
+          </div>
+          <div class="card kram">
+            <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M14 30C6 22 6 10 12 4c0 10 4 16 10 18zM50 30c8-8 8-20 2-26 0 10-4 16-10 18z" fill="#a3201d"/>
+              <ellipse cx="32" cy="38" rx="16" ry="18" fill="#3a2620"/>
+              <circle cx="25" cy="34" r="3.5" fill="#e0582a"/><circle cx="39" cy="34" r="3.5" fill="#e0582a"/>
+              <path d="M24 46q8 6 16 0" fill="none" stroke="#e0582a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 52q2 10 4 0" fill="#e0582a"/>
+            </svg>
+            <h3>O Krampus castiga</h3>
+            <p>Copo vazio parado na mesa? Cuidado. O Krampus passa com as correntes e o castigo é sempre o mesmo: mais uma rodada.</p>
+          </div>
+        </div>
+
+        <p class="quote">„Wer nicht trinkt, den holt der Krampus.“<small>Quem não bebe, o Krampus vem buscar.</small></p>
+      </div>
+    </section>
+
+    <!-- PRATO KRAMPUS -->
+    <section id="krampus">
+      <div class="wrap dish">
+        <img src="images/krampus.jpg" alt="Joelho de porco assado com pele crocante, chucrute e mostarda, servido em tábua de madeira escura ao lado de um chopp">
+        <div>
+          <span class="tag">Prato da casa</span>
+          <h2>O Krampus</h2>
+          <p>Nosso prato principal é uma homenagem à <em>Stelze</em>, o joelho de porco dos Alpes. Ele é assado devagar até a pele estalar de crocante e chega à mesa numa tábua escura, como manda o Krampus.</p>
+          <ul>
+            <li>Joelho de porco inteiro, assado lentamente e finalizado na brasa</li>
+            <li>Chucrute da casa, mostarda escura e raiz-forte ralada</li>
+            <li>Serve bem duas pessoas, ou um Krampus com fome</li>
+            <li>Acompanha um chopp. Se não beber, o castigo você já sabe qual é</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="legend" id="cardapio">
+      <div class="wrap">
+        <div class="menu-head">
+          <div>
+            <div class="eyebrow">Prost!</div>
+            <h2>Chopp, churrasco &amp; petiscos</h2>
+            <p>O boteco carioca encontra a taverna alpina. Pergunte ao Nicolaus pelas sugestões do dia.</p>
+          </div>
+          <img src="images/mesa.jpg" alt="Mesa de boteco com espetos de churrasco, petiscos variados e três chopps gelados">
+        </div>
+
+        <div class="menu">
+          <div class="card">
+            <h3>Chopp</h3>
+            <ul>
+              <li><b>Chopp Pilsen</b><span>Claro, leve e bem gelado</span></li>
+              <li><b>Märzen</b><span>Âmbar, maltado, estilo austríaco</span></li>
+              <li><b>Weizen</b><span>De trigo, turvo e refrescante</span></li>
+              <li><b>Krampus Dunkel</b><span>Escuro, tostado, para os corajosos</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Churrasco</h3>
+            <ul>
+              <li><b>Picanha na brasa</b><span>Com farofa e vinagrete</span></li>
+              <li><b>Linguiça artesanal</b><span>Com mostarda escura</span></li>
+              <li><b>Käsekrainer</b><span>Salsicha austríaca recheada de queijo</span></li>
+              <li><b>Costela fogo de chão</b><span>12 horas na brasa</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Petiscos</h3>
+            <ul>
+              <li><b>Brezel</b><span>Pretzel quente com manteiga e sal grosso</span></li>
+              <li><b>Pastéis</b><span>Carne, queijo e palmito</span></li>
+              <li><b>Mandioca frita</b><span>Crocante, com maionese da casa</span></li>
+              <li><b>Bolinho de bacalhau</b><span>Clássico de boteco</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITA -->
+    <section class="visit" id="visita">
+      <div class="wrap">
+        <div class="eyebrow">Grüß Gott, Botafogo</div>
+        <h2>Venha visitar o Krampus</h2>
+        <div class="info">
+          <div class="card">
+            <h3>Endereço</h3>
+            <p>Rua Exemplo, 123<br>Botafogo, Rio de Janeiro, RJ</p>
+          </div>
+          <div class="card">
+            <h3>Horários</h3>
+            <p>Terça a quinta: 17h às 0h<br>Sexta e sábado: 17h às 2h<br>Domingo: 12h às 22h</p>
+          </div>
+          <div class="card">
+            <h3>Contato</h3>
+            <p>(21) 00000-0000<br>@barnicolaus</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Bar Nicolaus · Botafogo, Rio de Janeiro · Beba com moderação. Proibida a venda de bebidas alcoólicas para menores de 18 anos.
+      <div class="demo">Página de exemplo, feita para a aula de Claude Code do MBA. Endereço, horários e contatos são fictícios. Imagens geradas por IA.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
